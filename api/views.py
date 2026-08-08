@@ -1,6 +1,7 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.utils import timezone
+from zoneinfo import ZoneInfo
 
 from .models import Activity
 
@@ -20,6 +21,17 @@ def health_check(request):
     return JsonResponse({
         'status': 'healthy',
         'timestamp': timezone.now().isoformat()
+    })
+
+
+@require_http_methods(["GET"])
+def server_time(request):
+    """Return the current server time in Indian Standard Time (IST)."""
+    current_time = timezone.now().astimezone(ZoneInfo('Asia/Kolkata'))
+
+    return JsonResponse({
+        'time': current_time.isoformat(),
+        'timezone': 'IST',
     })
 
 
