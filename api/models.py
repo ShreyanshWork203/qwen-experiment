@@ -10,7 +10,7 @@ class Endpoint(models.Model):
         db_table = 'endpoints'
         ordering = ['path']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.path
 
 
@@ -22,7 +22,7 @@ class UserAgent(models.Model):
     class Meta:
         db_table = 'user_agents'
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.user_agent[:100] if len(self.user_agent) > 100 else self.user_agent
 
 
@@ -49,5 +49,5 @@ class RequestLog(models.Model):
         db_table = 'request_logs'
         ordering = ['-timestamp']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.method} {self.endpoint.path} at {self.timestamp}"
