@@ -1,4 +1,4 @@
-from django.http import JsonResponse
+from django.http import HttpRequest, JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from zoneinfo import ZoneInfo
@@ -7,7 +7,7 @@ from .models import Endpoint, UserAgent, RequestLog
 
 
 @require_http_methods(["GET"])
-def health_check(request):
+def health_check(request: HttpRequest) -> JsonResponse:
     """Health check API endpoint that logs request metadata across normalized tables."""
 
     # Get or create normalized Endpoint
@@ -34,7 +34,7 @@ def health_check(request):
 
 
 @require_http_methods(["GET"])
-def server_time(request):
+def server_time(request: HttpRequest) -> JsonResponse:
     """Return the current server time in Indian Standard Time (IST)."""
     current_time = timezone.now().astimezone(ZoneInfo('Asia/Kolkata'))
 
@@ -44,7 +44,7 @@ def server_time(request):
     })
 
 
-def get_client_ip(request):
+def get_client_ip(request: HttpRequest) -> str | None:
     """Extract client IP address from request."""
     x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
     if x_forwarded_for:
